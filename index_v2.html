@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<style>
+body{background:#111;color:#fff;font-family:Arial;text-align:center}button{font-size:24px;padding:12px 24px;margin:6px}
+table{margin:auto;border-collapse:collapse}td,th{border:1px solid #555;padding:5px 10px}
+</style></head><body>
+<h1>RNG Roll</h1>
+<div id=result>ROLL!</div><div id=rolls>Rolls:0</div><div id=best>Best:なし</div>
+<button onclick='roll()'>ROLL</button><button id='ab' onclick='toggleAuto()'>AUTO:OFF</button>
+<h3>直近</h3><div id=last>なし</div>
+<h3>統計</h3><table><thead><tr><th>名前</th><th>確率</th><th>回数</th></tr></thead><tbody id=tb></tbody></table>
+<script>
+const items=[["Common",5,"white"],["Uncommon",10,"lime"],["Rare",30,"dodgerblue"],["Rare+",50,"dodgerblue"],["Epic",100,"violet"],["Epic+",200,"violet"],["Exotic",500,"cyan"],["Exotic+",800,"cyan"],["Legendary",1000,"yellow"],["Legendary+",1500,"yellow"],["Godly",3000,"orange"],["Godly+",5000,"orange"],["Finally",10000,"#b87333"],["Finally+",30000,"silver"],["Finally++",50000,"gold"],["Finally+++",100000,"red"],["Secret",1000000,"black"]];
+let c={},rolls=0,best=0,timer=null;items.forEach(i=>c[i[0]]=0);
+function upd(){tb.innerHTML=items.map(i=>`<tr><td style="color:${i[2]}">${i[0]}</td><td>1/${i[1].toLocaleString()}</td><td>${c[i[0]]}</td></tr>`).join("");}
+upd();
+function pick(){let g=items[0];for(let i=items.length-1;i>=0;i--)if(Math.random()<1/items[i][1]){g=items[i];break;}return g;}
+function roll(){let g=pick();rolls++;c[g[0]]++;if(g[1]>best)best=g[1];
+result.innerHTML=`<span style="font-size:40px;color:${g[2]=='black'?'white':g[2]};background:${g[2]=='black'?'#000':'transparent'}">${g[0]}<br>1/${g[1].toLocaleString()}</span>`;
+last.textContent=`${g[0]} (1/${g[1].toLocaleString()})`;
+rollsEl=document.getElementById('rolls');rollsEl.textContent='Rolls:'+rolls;
+bestEl=document.getElementById('best');bestEl.textContent='Best: 1/'+best.toLocaleString();upd();}
+function toggleAuto(){if(timer){clearInterval(timer);timer=null;ab.textContent='AUTO:OFF';}else{timer=setInterval(roll,100);ab.textContent='AUTO:ON';}}
+</script></body></html>
